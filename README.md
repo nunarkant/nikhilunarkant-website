@@ -36,6 +36,11 @@ Hver side viser "Opdateret [dato]" i footeren, og datoen står også i JSON-LD (
 
 Når du ændrer priser, varigheder eller tekster for seminarer og forløb, så opdatér også JSON-LD i `ydelser.html`, så søgemaskinerne får de rigtige tal.
 
+## Måling
+
+- **Umami Cloud** (gratis Hobby-plan, EU, ingen cookies): scriptet står i `<head>` på alle sider. Det tæller kun på nikhilunarkant.com (`data-domains`), så lokal visning tælles ikke. Klik på telefon, e-mail og LinkedIn tælles som hændelser (`data-umami-event`). Besøg på `thanks.html` = afsendte henvendelser. Nye sider skal have samme script-linje.
+- **Google Search Console**: verificeret med metatagget `google-site-verification` i `index.html`. Fjern det ikke, ellers mistes adgangen. Sitemappet er indsendt.
+
 ## Kontaktformularen
 
 Formularen sender via Web3Forms (gratis, ca. 250 beskeder om måneden) til me@nikhilunarkant.com. Adgangsnøglen står i feltet `access_key` i `contact.html` og `en/contact.html`; den er offentlig af design. Knappen viser "Sender…", mens beskeden sendes (`js/main.js`).
