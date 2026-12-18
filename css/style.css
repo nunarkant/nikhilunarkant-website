@@ -1165,3 +1165,13 @@ body[data-solid-header] .site-header {
 
 /* Contact form: button while the message is being sent */
 .btn:disabled { opacity: .7; cursor: progress; }
+
+/* Seven menu items (incl. Feltnoter): keep each on one line, and tighten spacing until the burger menu takes over */
+.site-nav a { white-space: nowrap; }
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .site-header .container { gap: 1.2rem; }
+  .site-nav { gap: 1.25rem; }
+  .site-nav a:not(.btn) { font-size: .76rem; letter-spacing: .1em; }
+  .site-nav .btn { margin-left: .2rem; }
+  .site-header .lang-switch { margin-left: .8rem; }
+}

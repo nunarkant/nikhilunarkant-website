@@ -14,6 +14,8 @@ nikhilunarkant-website/
 │   fra-ai-pilot-til-vaerdi.html, hvad-er-en-ai-audit.html,
 │   vaelg-ai-ledelsesraadgiver.html
 │                         Svarsider (kun dansk): ét spørgsmål pr. side, svaret øverst
+├── feltnoter/           Bloggen: index.html + én side pr. note (genereres, se nedenfor)
+├── scripts/byg-feltnoter.py  Bygger feltnoter/ ud fra teksterne i scriptet
 ├── seminarer.html        Redirect til ydelser.html (bevarer gamle links)
 ├── robots.txt, sitemap.xml, llms.txt
 ├── css/style.css, js/main.js
@@ -35,6 +37,16 @@ Hver side viser "Opdateret [dato]" i footeren, og datoen står også i JSON-LD (
 - Sproget skiftes med DA/EN-knappen. Dansk er standard.
 
 Når du ændrer priser, varigheder eller tekster for seminarer og forløb, så opdatér også JSON-LD i `ydelser.html`, så søgemaskinerne får de rigtige tal.
+
+## Feltnoter (bloggen)
+
+Bloggen ligger i `feltnoter/` og har sit eget udseende (`css/feltnoter.css`): notesbogspapir, gul markering og håndskrevne randnoter. Siderne genereres af `scripts/byg-feltnoter.py`, hvor alle noternes tekster står. Ret teksten i scriptet, og kør:
+
+```bash
+python3 scripts/byg-feltnoter.py
+```
+
+En ny note tilføjes sidst i listen `NOTES` med næste nummer. Forrige/næste-links, bloggens forside og JSON-LD opdateres automatisk. Husk at tilføje den nye side i `sitemap.xml` og `llms.txt`. Noterne beholder det sprog, opslaget havde på LinkedIn.
 
 ## Måling
 

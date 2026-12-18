@@ -29,6 +29,7 @@ Seminarerne kan kombineres til et samlet forløb tilpasset organisationen.
 - [Ydelser](https://nikhilunarkant.com/ydelser.html): seminarer, rådgivningsforløb, priser og ofte stillede spørgsmål.
 - [Udgivelser](https://nikhilunarkant.com/publications.html): bogen AI Leadership og købslinks.
 - [Om mig](https://nikhilunarkant.com/about.html): baggrund, udvalgte resultater og erfaring.
+- [Feltnoter](https://nikhilunarkant.com/feltnoter/): blog med længere tanker om AI og ledelse, de fleste på engelsk.
 - [Kontakt](https://nikhilunarkant.com/contact.html): kontaktformular og telefon.
 
 ## Viden (svar på typiske spørgsmål)
@@ -38,6 +39,17 @@ Seminarerne kan kombineres til et samlet forløb tilpasset organisationen.
 - [Hvad er en AI-audit?](https://nikhilunarkant.com/hvad-er-en-ai-audit.html)
 - [Hvordan vælger man en AI-ledelsesrådgiver?](https://nikhilunarkant.com/vaelg-ai-ledelsesraadgiver.html)
 - [Oversigt](https://nikhilunarkant.com/viden.html)
+
+## Feltnoter (blog)
+- [Hvad er der tilbage til os mennesker?](https://nikhilunarkant.com/feltnoter/hvad-er-tilbage-til-os.html) (dansk)
+- [Set your Frodos up for success](https://nikhilunarkant.com/feltnoter/set-your-frodos-up.html) (engelsk)
+- [Every organisation is crushing it at AI. For about six months.](https://nikhilunarkant.com/feltnoter/fun-zone.html) (engelsk)
+- [Amplify, don't amputate](https://nikhilunarkant.com/feltnoter/amplify-dont-amputate.html) (engelsk)
+- [AI strategy, or just an AI goal?](https://nikhilunarkant.com/feltnoter/ai-strategy-or-ai-goal.html) (engelsk)
+- [AI won't be your competitive advantage](https://nikhilunarkant.com/feltnoter/competitive-advantage.html) (engelsk)
+- [74 leaders told me where I was wrong](https://nikhilunarkant.com/feltnoter/74-leaders.html) (engelsk)
+- [Don't be the guitarist](https://nikhilunarkant.com/feltnoter/dont-be-the-guitarist.html) (engelsk)
+- [Oversigt](https://nikhilunarkant.com/feltnoter/)
 
 ## Kontakt
 - Telefon: +45 28 73 76 77
@@ -52,4 +64,4 @@ Seminarerne kan kombineres til et samlet forløb tilpasset organisationen.
 - Sitemap: https://nikhilunarkant.com/sitemap.xml
 - Strukturerede data (JSON-LD) på alle sider: Person, WebSite, ProfessionalService, Course (seminarer), Service (forløb), Book (bog) og FAQPage (ydelser).
 
-Sidst opdateret: 2026-11-16
+Sidst opdateret: 2026-12-18
