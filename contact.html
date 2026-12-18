@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="css/style.css?v=9" rel="stylesheet"/>
+<link href="css/style.css?v=10" rel="stylesheet"/>
 <link href="https://nikhilunarkant.com/contact.html" rel="canonical"/>
   <link href="https://nikhilunarkant.com/contact.html" hreflang="da" rel="alternate"/>
   <link href="https://nikhilunarkant.com/en/contact.html" hreflang="en" rel="alternate"/>
@@ -143,20 +143,19 @@ Vil du lykkes med AI? Lad os forbindes
 </ul>
 </div>
 <div class="reveal">
-<!-- Messages are delivered by FormSubmit.co (no backend needed).
-               First submission triggers a one-time confirmation e-mail to
-               me@nikhilunarkant.com; click the link once and all future
-               messages arrive in the inbox. To change the recipient, edit the
-               address in the `action` below. -->
-<form action="https://formsubmit.co/me@nikhilunarkant.com" class="form-card" method="POST">
+<!-- Messages are delivered by Web3Forms (no backend needed). The access key
+               below sends to me@nikhilunarkant.com and is meant to be public.
+               To change the recipient, create a new key at web3forms.com and
+               replace it here and in the other language's contact page. -->
+<form action="https://api.web3forms.com/submit" class="form-card" data-sending-text="Sender…" method="POST">
 <h3>Send mig en besked</h3>
-<!-- FormSubmit configuration -->
-<input name="_subject" type="hidden" value="New message from nikhilunarkant.com"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_captcha" type="hidden" value="false"/>
-<input name="_next" type="hidden" value="https://nikhilunarkant.com/thanks.html"/>
+<!-- Web3Forms configuration -->
+<input name="access_key" type="hidden" value="1c53828f-3ae0-45e0-8e78-c364dd93172d"/>
+<input name="subject" type="hidden" value="New message from nikhilunarkant.com (DA)"/>
+<input name="from_name" type="hidden" value="nikhilunarkant.com"/>
+<input name="redirect" type="hidden" value="https://nikhilunarkant.com/thanks.html"/>
 <!-- Honeypot: hidden from humans, catches spam bots -->
-<input aria-hidden="true" autocomplete="off" name="_honey" style="position:absolute;left:-9999px" tabindex="-1" type="text"/>
+<input aria-hidden="true" autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
 <div class="form-row">
 <div class="field">
 <label for="first_name">Fornavn *</label>
@@ -173,7 +172,7 @@ Vil du lykkes med AI? Lad os forbindes
 </div>
 <div class="field">
 <label for="subject">Emne *</label>
-<input id="subject" name="Subject" required="" type="text"/>
+<input id="subject" name="Topic" required="" type="text"/>
 </div>
 <div class="field">
 <label for="message">Kommentar eller besked *</label>
@@ -213,6 +212,6 @@ Skanderborg, Danmark<br/>
 <span>Opdateret <time datetime="2026-11-16">16. november 2026</time></span></div>
 </div>
 </footer>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>

@@ -1162,3 +1162,6 @@ body[data-solid-header] .site-header {
 .viden-card h2 { font-size: 1.35rem; margin-bottom: .7rem; }
 .viden-card p { font-size: .95rem; margin-bottom: 1.2rem; }
 .viden-card span { margin-top: auto; font-weight: 600; color: var(--accent); font-size: .9rem; }
+
+/* Contact form: button while the message is being sent */
+.btn:disabled { opacity: .7; cursor: progress; }

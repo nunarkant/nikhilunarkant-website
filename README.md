@@ -38,7 +38,7 @@ Når du ændrer priser, varigheder eller tekster for seminarer og forløb, så o
 
 ## Kontaktformularen
 
-Formularen sender via FormSubmit til modtageradressen i `action`-attributten i `contact.html`. Første besked kræver en engangs-bekræftelse fra e-mailen.
+Formularen sender via Web3Forms (gratis, ca. 250 beskeder om måneden) til me@nikhilunarkant.com. Adgangsnøglen står i feltet `access_key` i `contact.html` og `en/contact.html`; den er offentlig af design. Knappen viser "Sender…", mens beskeden sendes (`js/main.js`).
 
 ## Lokal visning
 

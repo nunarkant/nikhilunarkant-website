@@ -45,7 +45,32 @@
   /* Language: Danish pages live at the root and English pages under /en/,
      linked with hreflang. The DA/EN switch is a pair of ordinary links. */
 
-  /* The contact form posts directly to FormSubmit.co (see contact.html).
-     No JavaScript is needed to send it — the browser submits the form and
-     FormSubmit redirects to thanks.html on success. */
+  /* The contact form posts directly to Web3Forms (see contact.html), which
+     redirects to thanks.html on success. The script below only shows
+     "Sender…" on the button and blocks a second click while the message is
+     on its way; without JavaScript the form still sends normally. The submit
+     event only fires once the browser's own field checks have passed. */
+  document.querySelectorAll("form[data-sending-text]").forEach(function (form) {
+    var button = form.querySelector('button[type="submit"]');
+    if (!button) return;
+    var idleText = button.textContent;
+    form.addEventListener("submit", function (event) {
+      if (form.dataset.sending === "true") {
+        event.preventDefault();
+        return;
+      }
+      form.dataset.sending = "true";
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = form.dataset.sendingText;
+    });
+    // Coming back with the browser's Back button restores the page from
+    // memory, so put the button back to its normal state.
+    window.addEventListener("pageshow", function () {
+      form.dataset.sending = "false";
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = idleText;
+    });
+  });
 })();
