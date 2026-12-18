@@ -14,7 +14,8 @@ nikhilunarkant-website/
 │   fra-ai-pilot-til-vaerdi.html, hvad-er-en-ai-audit.html,
 │   vaelg-ai-ledelsesraadgiver.html
 │                         Svarsider (kun dansk): ét spørgsmål pr. side, svaret øverst
-├── feltnoter/           Bloggen: index.html + én side pr. note (genereres, se nedenfor)
+├── feltnoter/           Bloggen på dansk: index.html + én side pr. note (genereres, se nedenfor)
+├── en/field-notes/      Samme blog på engelsk (genereres)
 ├── scripts/byg-feltnoter.py  Bygger feltnoter/ ud fra teksterne i scriptet
 ├── seminarer.html        Redirect til ydelser.html (bevarer gamle links)
 ├── robots.txt, sitemap.xml, llms.txt
@@ -40,13 +41,13 @@ Når du ændrer priser, varigheder eller tekster for seminarer og forløb, så o
 
 ## Feltnoter (bloggen)
 
-Bloggen ligger i `feltnoter/` og har sit eget udseende (`css/feltnoter.css`): notesbogspapir, gul markering og håndskrevne randnoter. Siderne genereres af `scripts/byg-feltnoter.py`, hvor alle noternes tekster står. Ret teksten i scriptet, og kør:
+Bloggen findes i to udgaver: `feltnoter/` (dansk) og `en/field-notes/` (engelsk), forbundet med `hreflang` og DA/EN-knappen. Den har sit eget udseende (`css/feltnoter.css`): notesbogspapir, gul markering og håndskrevne randnoter. Siderne genereres af `scripts/byg-feltnoter.py`, hvor alle noternes tekster står. Ret teksten i scriptet, og kør:
 
 ```bash
 python3 scripts/byg-feltnoter.py
 ```
 
-En ny note tilføjes sidst i listen `NOTES` med næste nummer. Forrige/næste-links, bloggens forside og JSON-LD opdateres automatisk. Husk at tilføje den nye side i `sitemap.xml` og `llms.txt`. Noterne beholder det sprog, opslaget havde på LinkedIn.
+En ny note tilføjes sidst i listen `NOTES` med næste nummer. Forrige/næste-links, bloggens forside og JSON-LD opdateres automatisk. Husk at tilføje den nye side (begge udgaver) i `sitemap.xml` og `llms.txt`. I den danske udgave beholder noterne det sprog, opslaget havde på LinkedIn. Den engelske udgave er helt på engelsk: en dansk note skal derfor have en engelsk oversættelse (feltet `en`, se noten om Innoversitetet).
 
 ## Måling
 

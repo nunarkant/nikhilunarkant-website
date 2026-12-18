@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger Feltnoter-bloggen: feltnoter/index.html og én HTML-side pr. note.
+"""Bygger Feltnoter-bloggen i to udgaver: feltnoter/ (dansk) og en/field-notes/ (engelsk).
 
 Rediger teksterne i NOTES herunder, og kør:  python3 scripts/byg-feltnoter.py
 Siderne er almindelig statisk HTML bagefter; der er intet build-trin på GitHub Pages.
@@ -12,7 +12,6 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "feltnoter")
 SITE = "https://nikhilunarkant.com"
 CSS_V = "4"
 UPDATED = ("2026-12-18", "18. december 2026")
@@ -307,6 +306,36 @@ NOTES = [
   ),
 ]
 
+# ---------- English translation of the Danish note ----------
+
+for _n in NOTES:
+    if _n["slug"] == "hvad-er-tilbage-til-os":
+        _n["en"] = dict(
+            title="What's left <mark>for us humans?</mark>",
+            summary="As AI takes over more of the work, we have to get far better at what's left.",
+            description="As AI takes over more tasks, people need to get better at thinking, judgement and action. On Innoversitetet, and the same question inside companies.",
+            shown="December 2026",
+            body=[
+              lede("As AI takes over more and more of our tasks, what is actually left for us humans? And how do we get really good at exactly that?"),
+              p("Those questions made us rethink higher education from the ground up."),
+              h2("An early Christmas present"),
+              p("The non-profit foundation that will run Innoversitetet, Denmark's new higher education institution, has now been officially established. And the first six applicants have already signed up to start in 2027."),
+              aside("Six applicants already. Not a bad start."),
+              h2("Education turned upside down"),
+              p("At Innoversitetet we turn most of what we know from education upside down. We use AI as an intellectual lever to <mark>strengthen human thinking, judgement and action</mark>, not to replace them."),
+              h2("The same question inside companies"),
+              p("It's really the same question I work on with leaders in large organisations. When AI takes over part of the work, someone has to decide what people should get better at instead. Judgement, creativity and the ability to act when the picture is unclear don't come by themselves. They have to be trained, in education and at work."),
+              aside("AI won't take care of that part."),
+              p('Curious about how to become irreplaceable in the age of AI? Explore <a href="https://innoversitet.dk" rel="noopener" target="_blank">innoversitet.dk</a> (in Danish).'),
+            ],
+            so_what=[
+              f"{link('../hvad-er-ai-ledelse.html', 'Hvad er AI-ledelse?')} What AI leadership is, in Danish.",
+              f"Upskilling your people in AI under {link(YDELSER, 'Services')}.",
+              f"{link('amplify-dont-amputate.html', 'Field note #05')} on amplifying people instead of cutting them.",
+            ],
+            question="What should your people get really good at once AI has taken over part of their work?",
+        )
+
 # ---------- page chrome ----------
 
 UI = {
@@ -315,65 +344,162 @@ UI = {
     "da": dict(by="Af", first="først på LinkedIn", so="Så hvad?", where="Her møder du det igen",
                q_li="Spørgsmålet, jeg stillede på LinkedIn", q_own="Et spørgsmål at tage med"),
 }
-MONTHS_DA = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
+MONTHS = {
+    "da": ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+}
+EN_PAGES = {"index.html", "ydelser.html", "publications.html", "about.html", "contact.html", "thanks.html"}
+
+# Two editions of the blog. The Danish one is the default (x-default).
+ED = {
+    "da": dict(
+        dir="feltnoter", up="../", url=f"{SITE}/feltnoter/", locale="da_DK", blog="Feltnoter",
+        themes=THEMES, note="Feltnote", all_="Alle", filter="Filtrér efter tema",
+        prev="← Forrige", next="Næste", back="← Alle feltnoter",
+        talk="Tag snakken med mig på LinkedIn →", pager_label="Forrige og næste feltnote",
+        meta_desc="Nikhil Unarkants feltnoter om AI og ledelse i store organisationer: tanker fra LinkedIn, skrevet længere ud.",
+        og_desc="Tanker om AI og ledelse i store organisationer, skrevet længere ud end LinkedIn tillader.",
+        eyebrow="Nikhil Unarkant · notesbog",
+        intro='Det, jeg ser, når store organisationer prøver at få AI til at skabe værdi. Det meste startede som et LinkedIn-opslag. Her får tankerne den plads, et opslag ikke har: <span class="fn-mark">eksemplerne, forbeholdene og det, man faktisk kan gøre i morgen.</span>',
+        scribble="Nogle er på engelsk, nogle på dansk. Ligesom på kontoret.",
+        blog_desc="Tanker om AI og ledelse i store organisationer.",
+        nav=[("index.html", "Forside"), ("ydelser.html", "Ydelser"), ("publications.html", "Udgivelser"), (None, "Feltnoter"), ("about.html", "Om mig")],
+        footer_extra=[("viden.html", "Viden")], contact=("contact.html", "Kom i kontakt", "Kontakt"),
+        place="Skanderborg, Danmark", tagline="AI Leadership — kultur før strategi",
+        updated=f'Opdateret <time datetime="{UPDATED[0]}">{UPDATED[1]}</time>',
+    ),
+    "en": dict(
+        dir="en/field-notes", up="../../", url=f"{SITE}/en/field-notes/", locale="en_GB", blog="Field notes",
+        themes={"drift": "From pilot to production", "mennesker": "People before technology", "kreativitet": "Creativity and innovation"},
+        note="Field note", all_="All", filter="Filter by theme",
+        prev="← Previous", next="Next", back="← All field notes",
+        talk="Talk to me about it on LinkedIn →", pager_label="Previous and next field note",
+        meta_desc="Nikhil Unarkant's field notes on AI and leadership in large organisations: thoughts from LinkedIn, written out at length.",
+        og_desc="Thoughts on AI and leadership in large organisations, with more room than a LinkedIn post allows.",
+        eyebrow="Nikhil Unarkant · notebook",
+        intro='What I see when large organisations try to make AI create value. Most of it started as a LinkedIn post. Here the thoughts get the room a post doesn\u2019t have: <span class="fn-mark">the examples, the caveats and what you can actually do tomorrow morning.</span>',
+        scribble="Written from the field, not from the slide deck.",
+        blog_desc="Thoughts on AI and leadership in large organisations.",
+        nav=[("index.html", "Home"), ("ydelser.html", "Services"), ("publications.html", "Publications"), (None, "Field notes"), ("about.html", "About")],
+        footer_extra=[], contact=("contact.html", "Get in contact", "Contact"),
+        place="Skanderborg, Denmark", tagline="AI Leadership — culture before strategy",
+        updated='Updated <time datetime="2026-12-18">18 December 2026</time>',
+    ),
+}
+
+
+def other(ed):
+    return "en" if ed == "da" else "da"
+
+def site_href(ed, page):
+    """Link from a blog page to a normal site page in the same language."""
+    if ed == "da":
+        return "../" + page
+    return "../" + page if page in EN_PAGES else "../../" + page
+
+def cross_href(ed, filename):
+    """Link from a blog page to the same page in the other edition."""
+    return ("../en/field-notes/" if ed == "da" else "../../feltnoter/") + filename
+
+def page_url(ed, filename):
+    return ED[ed]["url"] + ("" if filename == "index.html" else filename)
+
+def hreflang(filename):
+    return "\n".join([
+        f'<link href="{page_url("da", filename)}" hreflang="da" rel="alternate"/>',
+        f'<link href="{page_url("en", filename)}" hreflang="en" rel="alternate"/>',
+        f'<link href="{page_url("da", filename)}" hreflang="x-default" rel="alternate"/>',
+    ])
+
+def view(note, ed):
+    """The note as shown in an edition: Danish notes get their English text in the English edition."""
+    v = dict(note)
+    if ed == "en" and note["lang"] != "en":
+        v.update(note["en"])
+        v["lang"] = "en"
+    if ed == "en":
+        def fix(t):
+            t = re.sub(r'href="\.\./([^"]+)"', lambda m: f'href="{site_href("en", m.group(1))}"', t)
+            return t.replace("Feltnote #", "Field note #").replace(">Ydelser</a>", ">Services</a>")
+        v["body"] = [fix(x) for x in v["body"]]
+        v["so_what"] = [fix(x) for x in v["so_what"]]
+    return v
+
 
 UMAMI = '<script data-domains="nikhilunarkant.com" data-website-id="c86361c3-c00c-47aa-8007-474bf5d1f5ff" defer src="https://cloud.umami.is/script.js"></script>'
-FONTS = '''<link href="https://fonts.googleapis.com" rel="preconnect"/>
+
+def head_common(ed):
+    up = ED[ed]["up"]
+    return f'''<link href="{up}assets/img/favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=DM+Serif+Display&amp;family=Poppins:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet"/>
-<link href="../css/style.css?v=11" rel="stylesheet"/>
-<link href="../css/feltnoter.css?v=''' + CSS_V + '" rel="stylesheet"/>'
+<link href="{up}css/style.css?v=11" rel="stylesheet"/>
+<link href="{up}css/feltnoter.css?v={CSS_V}" rel="stylesheet"/>'''
 
-HEADER = '''<header class="site-header">
+def header(ed, filename):
+    E = ED[ed]
+    links = []
+    for page, label in E["nav"]:
+        if page is None:
+            links.append(f'<a class="active" href="index.html">{label}</a>')
+        else:
+            links.append(f'<a href="{site_href(ed, page)}">{label}</a>')
+    c = E["contact"]
+    links.append(f'<a class="btn btn-outline-light" href="{site_href(ed, c[0])}">{c[1]}</a>')
+    if ed == "da":
+        sw = f'<a aria-current="true" href="{filename}" hreflang="da" lang="da">DA</a><a href="{cross_href(ed, filename)}" hreflang="en" lang="en">EN</a>'
+    else:
+        sw = f'<a href="{cross_href(ed, filename)}" hreflang="da" lang="da">DA</a><a aria-current="true" href="{filename}" hreflang="en" lang="en">EN</a>'
+    nl = "\n"
+    return f'''<header class="site-header">
 <div class="container">
-<a class="brand" href="../index.html">
-<img alt="Nikhil Unarkant logo" src="../assets/img/logo.png"/>
+<a class="brand" href="{site_href(ed, "index.html")}">
+<img alt="Nikhil Unarkant logo" src="{E["up"]}assets/img/logo.png"/>
 <span>Nikhil Unarkant</span>
 </a>
 <nav aria-label="Main navigation" class="site-nav">
-<a href="../index.html">Forside</a>
-<a href="../ydelser.html">Ydelser</a>
-<a href="../publications.html">Udgivelser</a>
-<a class="active" href="index.html">Feltnoter</a>
-<a href="../about.html">Om mig</a>
-<a class="btn btn-outline-light" href="../contact.html">Kom i kontakt</a>
+{nl.join(links)}
 </nav>
-<nav aria-label="Sprog / Language" class="lang-switch"><a aria-current="true" href="index.html" hreflang="da" lang="da">DA</a><a href="../en/index.html" hreflang="en" lang="en">EN</a></nav>
+<nav aria-label="Sprog / Language" class="lang-switch">{sw}</nav>
 <button aria-expanded="false" aria-label="Menu" class="nav-toggle">
 <span></span><span></span><span></span>
 </button>
 </div>
 </header>'''
 
-FOOTER = f'''<footer class="site-footer">
+def footer(ed):
+    E = ED[ed]
+    items = []
+    for page, label in E["nav"]:
+        items.append(f'<a href="index.html">{label}</a>' if page is None else f'<a href="{site_href(ed, page)}">{label}</a>')
+    for page, label in E["footer_extra"]:
+        items.append(f'<a href="{site_href(ed, page)}">{label}</a>')
+    items.append(f'<a href="{site_href(ed, E["contact"][0])}">{E["contact"][2]}</a>')
+    nl = "\n"
+    return f'''<footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<a class="footer-brand" href="../index.html">
-<img alt="" src="../assets/img/logo.png"/>
+<a class="footer-brand" href="{site_href(ed, "index.html")}">
+<img alt="" src="{E["up"]}assets/img/logo.png"/>
           Nikhil Unarkant
         </a>
 <nav aria-label="Footer navigation" class="footer-nav">
-<a href="../index.html">Forside</a>
-<a href="../ydelser.html">Ydelser</a>
-<a href="../publications.html">Udgivelser</a>
-<a href="index.html">Feltnoter</a>
-<a href="../about.html">Om mig</a>
-<a href="../viden.html">Viden</a>
-<a href="../contact.html">Kontakt</a>
+{nl.join(items)}
 </nav>
 <div class="footer-contact">
-Skanderborg, Danmark<br/>
+{E["place"]}<br/>
 <a data-umami-event="Ring" href="tel:+4528737677">+45 28 73 76 77</a><br/>
 <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/nikhil-unarkant/" rel="noopener" target="_blank">LinkedIn</a>
 </div>
 </div>
 <div class="footer-bottom">
 <span>Copyright © 2026 Nikhil Unarkant</span>
-<span>AI Leadership — kultur før strategi</span>
-<span>Opdateret <time datetime="{UPDATED[0]}">{UPDATED[1]}</time></span></div>
+<span>{E["tagline"]}</span>
+<span>{E["updated"]}</span></div>
 </div>
 </footer>
-<script src="../js/main.js?v=10"></script>'''
+<script src="{E["up"]}js/main.js?v=10"></script>'''
 
 ARROW_KEYS = '''<script>
 /* Left/right arrow keys go to the previous/next note */
@@ -391,62 +517,66 @@ def plain(t):
 def attr(t):
     return html.escape(plain(t), quote=True)
 
-def minutes(note):
-    words = len(plain(" ".join(note["body"] + note["so_what"] + [note["question"]])).split())
+def json_str(s):
+    import json
+    return json.dumps(s, ensure_ascii=False)
+
+def minutes(v):
+    words = len(plain(" ".join(v["body"] + v["so_what"] + [v["question"]])).split())
     return max(2, math.ceil(words / 200))
 
-def short_date(note):
+def short_date(note, ed):
     d = note["date"]
-    return d if len(d) == 4 else f"{MONTHS_DA[int(d[5:7]) - 1]} {d[:4]}"
+    return d if len(d) == 4 else f"{MONTHS[ed][int(d[5:7]) - 1]} {d[:4]}"
 
-def published(note):
-    d = note["date"]
-    if len(d) == 4:
-        return d
-    return f'<time datetime="{d}">{note["shown"]}</time>'
+def published(v):
+    d = v["date"]
+    return d if len(d) == 4 else f'<time datetime="{d}">{v["shown"]}</time>'
 
 def num(n):
     return f"#{n:02d}"
 
-def pager(note):
+def pager(note, ed):
+    E = ED[ed]
     i = NOTES.index(note)
     prev_n = NOTES[i - 1] if i > 0 else None
     next_n = NOTES[i + 1] if i + 1 < len(NOTES) else None
-    out = ['<nav aria-label="Forrige og næste feltnote" class="fn-pager" lang="da">']
+    out = [f'<nav aria-label="{E["pager_label"]}" class="fn-pager" lang="{ed}">']
     if prev_n:
-        out.append(f'<a class="fn-pager-link fn-prev" href="{prev_n["slug"]}.html" rel="prev"><span class="fn-label">← Forrige · {num(prev_n["n"])}</span><span class="fn-pager-title">{plain(prev_n["title"])}</span></a>')
+        out.append(f'<a class="fn-pager-link fn-prev" href="{prev_n["slug"]}.html" rel="prev"><span class="fn-label">{E["prev"]} · {num(prev_n["n"])}</span><span class="fn-pager-title">{plain(view(prev_n, ed)["title"])}</span></a>')
     if next_n:
-        out.append(f'<a class="fn-pager-link fn-nextnote" href="{next_n["slug"]}.html" rel="next"><span class="fn-label">Næste · {num(next_n["n"])} →</span><span class="fn-pager-title">{plain(next_n["title"])}</span></a>')
+        out.append(f'<a class="fn-pager-link fn-nextnote" href="{next_n["slug"]}.html" rel="next"><span class="fn-label">{E["next"]} · {num(next_n["n"])} →</span><span class="fn-pager-title">{plain(view(next_n, ed)["title"])}</span></a>')
     out.append("</nav>")
     return "\n".join(out)
 
 
-def note_page(note):
-    ui = UI[note["lang"]]
-    url = f'{SITE}/feltnoter/{note["slug"]}.html'
-    title_txt = plain(note["title"])
-    so = "\n".join(f"<li>{x}</li>" for x in note["so_what"])
-    ld = {
-        "date": note["date"] if len(note["date"]) > 4 else note["date"],
-    }
-    body = "\n".join(note["body"])
-    qlabel = ui["q_li"] if note["question_from_linkedin"] else ui["q_own"]
+def note_page(note, ed):
+    E = ED[ed]
+    v = view(note, ed)
+    ui = UI[v["lang"]]
+    filename = note["slug"] + ".html"
+    url = page_url(ed, filename)
+    title_txt = plain(v["title"])
+    so = "\n".join(f"<li>{x}</li>" for x in v["so_what"])
+    qlabel = ui["q_li"] if v["question_from_linkedin"] else ui["q_own"]
+    body = "\n".join(v["body"])
     return f'''<!DOCTYPE html>
-<html lang="da">
+<html lang="{ed}">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>{html.escape(title_txt)} — Feltnoter</title>
-<meta content="{attr(note["description"])}" name="description"/>
-<link href="../assets/img/favicon.png" rel="icon" type="image/png"/>
-<meta content="{attr(note["title"])}" property="og:title"/>
-<meta content="{attr(note["summary"])}" property="og:description"/>
+<title>{html.escape(title_txt)} — {E["blog"]}</title>
+<meta content="{attr(v["description"])}" name="description"/>
+<meta content="{attr(v["title"])}" property="og:title"/>
+<meta content="{attr(v["summary"])}" property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="{url}" property="og:url"/>
 <meta content="{SITE}/assets/img/hero.jpg" property="og:image"/>
+<meta content="{E["locale"]}" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="{url}" rel="canonical"/>
-{FONTS}
+{hreflang(filename)}
+{head_common(ed)}
 <script type="application/ld+json">
 {{
   "@context": "https://schema.org",
@@ -454,12 +584,12 @@ def note_page(note):
   "@id": "{url}#note",
   "url": "{url}",
   "headline": {json_str(title_txt)},
-  "description": {json_str(plain(note["description"]))},
-  "inLanguage": "{note["lang"]}",
-  "datePublished": "{ld["date"]}",
+  "description": {json_str(plain(v["description"]))},
+  "inLanguage": "{v["lang"]}",
+  "datePublished": "{v["date"]}",
   "dateModified": "{UPDATED[0]}",
   "author": {{ "@id": "{SITE}/#person", "@type": "Person", "name": "Nikhil Unarkant", "url": "{SITE}/" }},
-  "isPartOf": {{ "@id": "{SITE}/feltnoter/#blog" }},
+  "isPartOf": {{ "@id": "{E["url"]}#blog" }},
   "image": "{SITE}/assets/img/hero.jpg"
 }}
 </script>
@@ -467,14 +597,14 @@ def note_page(note):
 </head>
 <body class="feltnoter" data-solid-header="">
 <!-- Genereret af scripts/byg-feltnoter.py — ret teksten dér, ikke her. -->
-{HEADER}
+{header(ed, filename)}
 
 <main class="section article-page fn-paper">
-<article class="container fn-note" lang="{note["lang"]}">
+<article class="container fn-note" lang="{v["lang"]}">
 
-<span class="fn-label">Feltnote {num(note["n"])} · {THEMES[note["theme"]]} · {minutes(note)} min</span>
-<h1>{note["title"]}</h1>
-<p class="fn-byline">{ui["by"]} <a href="../about.html">Nikhil Unarkant</a> · {ui["first"]}, {published(note)}</p>
+<span class="fn-label">{E["note"]} {num(note["n"])} · {E["themes"][note["theme"]]} · {minutes(v)} min</span>
+<h1>{v["title"]}</h1>
+<p class="fn-byline">{ui["by"]} <a href="{site_href(ed, "about.html")}">Nikhil Unarkant</a> · {ui["first"]}, {published(v)}</p>
 
 <div class="fn-body">
 
@@ -490,72 +620,71 @@ def note_page(note):
 
 <div class="fn-question">
 <span class="fn-label">{qlabel}</span>
-{note["question"]}
+{v["question"]}
 </div>
 
 </div>
 
-{pager(note)}
+{pager(note, ed)}
 
-<nav aria-label="Feltnoter" class="fn-next" lang="da">
-<a href="index.html">← Alle feltnoter</a>
-<a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/nikhil-unarkant/" rel="noopener" target="_blank">Tag snakken med mig på LinkedIn →</a>
+<nav aria-label="{E["blog"]}" class="fn-next" lang="{ed}">
+<a href="index.html">{E["back"]}</a>
+<a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/nikhil-unarkant/" rel="noopener" target="_blank">{E["talk"]}</a>
 </nav>
 
 </article>
 </main>
 
-{FOOTER}
+{footer(ed)}
 {ARROW_KEYS}
 </body>
 </html>
 '''
 
 
-def json_str(s):
-    import json
-    return json.dumps(s, ensure_ascii=False)
-
-
-def index_page():
+def index_page(ed):
+    E = ED[ed]
     items = []
     for note in reversed(NOTES):
-        lang = note["lang"].upper()
+        v = view(note, ed)
+        title = v["title"].replace("<mark>", '<span class="fn-mark">').replace("</mark>", "</span>")
+        tag = f'{v["lang"].upper()} · ' if ed == "da" else ""
         items.append(
-            f'<li class="fn-item" data-theme="{note["theme"]}" lang="{note["lang"]}"><a href="{note["slug"]}.html">'
-            f'<span class="fn-num">{num(note["n"])}</span><div><h2>{note["title"].replace("<mark>", "<span class=\"fn-mark\">").replace("</mark>", "</span>")}</h2>'
-            f'<p>{note["summary"]}</p></div><div class="fn-meta" lang="da"><span>{short_date(note)}</span><span>{lang} · {minutes(note)} min</span></div></a></li>'
+            f'<li class="fn-item" data-theme="{note["theme"]}" lang="{v["lang"]}"><a href="{note["slug"]}.html">'
+            f'<span class="fn-num">{num(note["n"])}</span><div><h2>{title}</h2>'
+            f'<p>{v["summary"]}</p></div><div class="fn-meta" lang="{ed}"><span>{short_date(note, ed)}</span><span>{tag}{minutes(v)} min</span></div></a></li>'
         )
-    posts = ",\n    ".join(f'{{ "@id": "{SITE}/feltnoter/{n["slug"]}.html#note" }}' for n in reversed(NOTES))
+    posts = ",\n    ".join(f'{{ "@id": "{page_url(ed, n["slug"] + ".html")}#note" }}' for n in reversed(NOTES))
     buttons = "\n".join(
-        f'<button aria-pressed="false" class="fn-theme" data-theme="{k}" type="button">{v}</button>' for k, v in THEMES.items()
+        f'<button aria-pressed="false" class="fn-theme" data-theme="{k}" type="button">{t}</button>' for k, t in E["themes"].items()
     )
+    nl = "\n"
     return f'''<!DOCTYPE html>
-<html lang="da">
+<html lang="{ed}">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Feltnoter — Nikhil Unarkant</title>
-<meta content="Nikhil Unarkants feltnoter om AI og ledelse i store organisationer: tanker fra LinkedIn, skrevet længere ud." name="description"/>
-<link href="../assets/img/favicon.png" rel="icon" type="image/png"/>
-<meta content="Feltnoter — Nikhil Unarkant" property="og:title"/>
-<meta content="Tanker om AI og ledelse i store organisationer, skrevet længere ud end LinkedIn tillader." property="og:description"/>
+<title>{E["blog"]} — Nikhil Unarkant</title>
+<meta content="{E["meta_desc"]}" name="description"/>
+<meta content="{E["blog"]} — Nikhil Unarkant" property="og:title"/>
+<meta content="{E["og_desc"]}" property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="{SITE}/feltnoter/" property="og:url"/>
+<meta content="{E["url"]}" property="og:url"/>
 <meta content="{SITE}/assets/img/hero.jpg" property="og:image"/>
-<meta content="da_DK" property="og:locale"/>
+<meta content="{E["locale"]}" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<link href="{SITE}/feltnoter/" rel="canonical"/>
-{FONTS}
+<link href="{E["url"]}" rel="canonical"/>
+{hreflang("index.html")}
+{head_common(ed)}
 <script type="application/ld+json">
 {{
   "@context": "https://schema.org",
   "@type": "Blog",
-  "@id": "{SITE}/feltnoter/#blog",
-  "url": "{SITE}/feltnoter/",
-  "name": "Feltnoter",
-  "description": "Tanker om AI og ledelse i store organisationer.",
-  "inLanguage": ["da", "en"],
+  "@id": "{E["url"]}#blog",
+  "url": "{E["url"]}",
+  "name": "{E["blog"]}",
+  "description": "{E["blog_desc"]}",
+  "inLanguage": "{ed}",
   "dateModified": "{UPDATED[0]}",
   "author": {{ "@id": "{SITE}/#person", "@type": "Person", "name": "Nikhil Unarkant", "url": "{SITE}/" }},
   "blogPost": [
@@ -567,31 +696,31 @@ def index_page():
 </head>
 <body class="feltnoter" data-solid-header="">
 <!-- Genereret af scripts/byg-feltnoter.py — ret teksten dér, ikke her. -->
-{HEADER}
+{header(ed, "index.html")}
 
 <main class="section article-page fn-paper">
 <div class="container">
 
 <div class="fn-intro">
-<span class="fn-label">Nikhil Unarkant · notesbog</span>
-<h1>Feltnoter</h1>
-<p>Det, jeg ser, når store organisationer prøver at få AI til at skabe værdi. Det meste startede som et LinkedIn-opslag. Her får tankerne den plads, et opslag ikke har: <span class="fn-mark">eksemplerne, forbeholdene og det, man faktisk kan gøre i morgen.</span></p>
-<span class="fn-scribble">Nogle er på engelsk, nogle på dansk. Ligesom på kontoret.</span>
+<span class="fn-label">{E["eyebrow"]}</span>
+<h1>{E["blog"]}</h1>
+<p>{E["intro"]}</p>
+<span class="fn-scribble">{E["scribble"]}</span>
 </div>
 
-<div aria-label="Filtrér efter tema" class="fn-themes" role="group">
-<button aria-pressed="true" class="fn-theme" data-theme="alle" type="button">Alle</button>
+<div aria-label="{E["filter"]}" class="fn-themes" role="group">
+<button aria-pressed="true" class="fn-theme" data-theme="alle" type="button">{E["all_"]}</button>
 {buttons}
 </div>
 
 <ol class="fn-list" reversed>
-{chr(10).join(items)}
+{nl.join(items)}
 </ol>
 
 </div>
 </main>
 
-{FOOTER}
+{footer(ed)}
 <script>
 document.querySelectorAll(".fn-theme").forEach(function (btn) {{
   btn.addEventListener("click", function () {{
@@ -607,14 +736,16 @@ document.querySelectorAll(".fn-theme").forEach(function (btn) {{
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    for ed, E in ED.items():
+        out = os.path.join(ROOT, E["dir"])
+        os.makedirs(out, exist_ok=True)
+        for note in NOTES:
+            with open(os.path.join(out, note["slug"] + ".html"), "w", encoding="utf-8") as f:
+                f.write(note_page(note, ed))
+        with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+            f.write(index_page(ed))
     for note in NOTES:
-        with open(os.path.join(OUT, note["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(note_page(note))
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(index_page())
-    for note in NOTES:
-        print(f'{num(note["n"])}  {minutes(note)} min  feltnoter/{note["slug"]}.html')
+        print(f'{num(note["n"])}  {minutes(view(note, "en"))} min  {note["slug"]}.html  (da + en)')
 
 
 if __name__ == "__main__":
